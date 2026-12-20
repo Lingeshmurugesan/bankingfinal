@@ -1,0 +1,194 @@
+openapi: 3.0.0
+info:
+  title: banking-rest-api-final
+  description: Auto-generated OpenAPI specification
+  version: 1.0.0
+servers:
+  - url: http://localhost:3000
+paths:
+  /health:
+    get:
+      description: ""
+      responses:
+        "200":
+          description: OK
+  /auth/token:
+    post:
+      description: ""
+      responses:
+        "200":
+          description: OK
+  /seed:
+    post:
+      description: ""
+      parameters:
+        - name: authorization
+          in: header
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+  /customers:
+    post:
+      description: ""
+      parameters:
+        - name: authorization
+          in: header
+          schema:
+            type: string
+      responses:
+        "201":
+          description: Created
+        "400":
+          description: Bad Request
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  example: any
+                email_id:
+                  example: any
+                contact_no:
+                  example: any
+                bank_account_no:
+                  example: any
+                bank_balance:
+                  example: any
+    get:
+      description: ""
+      parameters:
+        - name: authorization
+          in: header
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+  /customers/{id}:
+    get:
+      description: ""
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: authorization
+          in: header
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+        "404":
+          description: Not Found
+    patch:
+      description: ""
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: authorization
+          in: header
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+        "404":
+          description: Not Found
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                name:
+                  example: any
+                email_id:
+                  example: any
+                contact_no:
+                  example: any
+    delete:
+      description: ""
+      parameters:
+        - name: id
+          in: path
+          required: true
+          schema:
+            type: string
+        - name: authorization
+          in: header
+          schema:
+            type: string
+      responses:
+        "200":
+          description: OK
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+        "404":
+          description: Not Found
+  /transactions:
+    post:
+      description: ""
+      parameters:
+        - name: authorization
+          in: header
+          schema:
+            type: string
+      responses:
+        "201":
+          description: Created
+        "400":
+          description: Bad Request
+        "401":
+          description: Unauthorized
+        "403":
+          description: Forbidden
+        "404":
+          description: Not Found
+      requestBody:
+        content:
+          application/json:
+            schema:
+              type: object
+              properties:
+                bank_account_no:
+                  example: any
+                type:
+                  example: any
+                amount:
+                  example: any
+components:
+  securitySchemes:
+    bearerAuth:
+      type: http
+      scheme: bearer

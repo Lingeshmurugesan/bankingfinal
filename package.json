@@ -1,0 +1,29 @@
+{
+  "name": "banking-rest-api-final",
+  "version": "1.0.0",
+  "description": "",
+  "main": "src/server.js",
+  "scripts": {
+    "start": "node src/server.js",
+    "test": "node --test",
+    "swagger-autogen": "node docs/autogen-swagger.js",
+    "test:api": "newman run \"tests/banking-rest-api-final.postman_collection.json\" -e \"tests/Banking Final.postman_environment.json\" -r cli,htmlextra --reporter-htmlextra-export newman/api-final-report.html\""
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "module",
+  "dependencies": {
+    "better-sqlite3": "^13.2.0",
+    "dotenv": "^18.0.10",
+    "express": "^5.3.0",
+    "newman": "^6.2.3",
+    "swagger-ui-express": "^5.0.1"
+  },
+  "devDependencies": {
+    "newman-reporter-htmlextra": "^1.23.1",
+    "supertest": "^7.3.2",
+    "swagger-autogen": "^2.23.7",
+    "yaml": "^2.9.1"
+  }
+}
